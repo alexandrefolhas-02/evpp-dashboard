@@ -7,51 +7,35 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F1F5F9;color:#0F172A;min-height:100vh}
-  a{color:inherit;text-decoration:none}
-
-  /* TOPBAR */
   .topbar{background:#1B2A4A;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .topbar-title{font-size:16px;font-weight:600;color:#fff}
   .topbar-sub{font-size:11px;color:#93C5FD;margin-top:2px}
   .update-info{font-size:11px;color:#93C5FD;display:flex;align-items:center;gap:5px}
   .spinner{width:12px;height:12px;border:2px solid rgba(147,197,253,.3);border-top-color:#93C5FD;border-radius:50%;animation:spin .8s linear infinite;display:inline-block}
   @keyframes spin{to{transform:rotate(360deg)}}
-
-  /* NAV */
   .nav{background:#fff;border-bottom:1px solid #E2E8F0;padding:0 20px;display:flex;gap:0;overflow-x:auto}
   .nav-btn{padding:12px 18px;font-size:13px;font-weight:500;color:#64748B;border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .15s}
   .nav-btn:hover{color:#1B2A4A}
   .nav-btn.active{color:#1B2A4A;border-bottom-color:#1B2A4A}
-
-  /* MAIN */
   .main{max-width:1100px;margin:0 auto;padding:20px}
   .section{display:none}
   .section.visible{display:block}
-
-  /* KPI GRID */
   .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px}
   .kpi-card{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:16px 18px}
   .kpi-label{font-size:11px;color:#64748B;font-weight:500;margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
   .kpi-val{font-size:26px;font-weight:700;line-height:1;margin-bottom:4px}
   .kpi-sub{font-size:11px;color:#94A3B8}
-  .c-blue{color:#185FA5}.c-red{color:#DC2626}.c-green{color:#16A34A}.c-amber{color:#D97706}.c-navy{color:#1B2A4A}.c-purple{color:#7C3AED}
-
-  /* PANEL */
+  .c-blue{color:#185FA5}.c-red{color:#DC2626}.c-green{color:#16A34A}.c-amber{color:#D97706}.c-navy{color:#1B2A4A}
   .panel{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:18px 20px;margin-bottom:16px}
-  .panel-title{font-size:13px;font-weight:600;color:#1E293B;margin-bottom:16px;display:flex;align-items:center;gap:8px}
-  .panel-title svg{width:16px;height:16px;opacity:.5}
-
-  /* BARS */
+  .panel-title{font-size:13px;font-weight:600;color:#1E293B;margin-bottom:16px}
   .bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-  .bar-name{font-size:12px;color:#475569;width:140px;flex-shrink:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar-name{font-size:12px;color:#475569;width:145px;flex-shrink:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .bar-wrap{flex:1;height:20px;background:#F1F5F9;border-radius:5px;position:relative;overflow:visible}
-  .bar-fill{height:100%;border-radius:5px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+  .bar-fill{height:100%;border-radius:5px;max-width:100%;transition:width .6s cubic-bezier(.4,0,.2,1)}
   .bar-meta-line{position:absolute;top:-6px;bottom:-6px;width:2px;background:#EF4444;border-radius:1px}
-  .bar-meta-label{position:absolute;top:-20px;font-size:9px;color:#EF4444;font-weight:600;transform:translateX(-50%)}
-  .bar-pct{font-size:12px;font-weight:700;width:42px;flex-shrink:0;color:#1E293B}
+  .bar-meta-label{position:absolute;top:-18px;font-size:9px;color:#EF4444;font-weight:700;transform:translateX(-50%)}
+  .bar-pct{font-size:12px;font-weight:700;width:46px;flex-shrink:0;color:#1E293B}
   .bar-alunos{font-size:11px;color:#94A3B8;width:65px;flex-shrink:0;text-align:right}
-
-  /* TABLE */
   .tbl-wrap{overflow-x:auto}
   table{width:100%;border-collapse:collapse;font-size:12px}
   th{padding:8px 10px;text-align:left;font-weight:600;font-size:11px;color:#64748B;border-bottom:1.5px solid #E2E8F0;white-space:nowrap}
@@ -60,8 +44,6 @@
   td:first-child,th:first-child{font-weight:600;color:#1E293B}
   tr:hover td{background:#F8FAFC}
   tfoot td{font-weight:700;color:#1E293B;border-top:1.5px solid #E2E8F0;border-bottom:none;background:#F8FAFC}
-
-  /* TAGS */
   .tag{display:inline-flex;align-items:center;gap:3px;font-size:11px;padding:2px 8px;border-radius:5px;font-weight:600;white-space:nowrap}
   .tag-red{background:#FEE2E2;color:#991B1B}
   .tag-amber{background:#FEF3C7;color:#92400E}
@@ -69,8 +51,6 @@
   .tag-blue{background:#DBEAFE;color:#1E40AF}
   .tag-gray{background:#F1F5F9;color:#475569}
   .tag-purple{background:#EDE9FE;color:#5B21B6}
-
-  /* ALERT */
   .alert-list{display:flex;flex-direction:column;gap:8px}
   .alert-row{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:10px;border:1px solid transparent}
   .alert-row.red{background:#FEF2F2;border-color:#FECACA}
@@ -81,14 +61,10 @@
   .alert-unit{font-size:13px;font-weight:700;color:#1E293B}
   .alert-acao{font-size:12px;color:#64748B;margin-top:2px;line-height:1.45}
   .alert-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-
-  /* PROGRESS */
   .prog-wrap{background:#E2E8F0;border-radius:4px;height:10px;margin:8px 0}
-  .prog-fill{height:100%;border-radius:4px;background:#185FA5;transition:width .6s}
+  .prog-fill{height:100%;border-radius:4px;background:#185FA5;transition:width .6s;max-width:100%}
   .prog-bar-wrap{height:6px;background:#E2E8F0;border-radius:3px;min-width:80px}
-  .prog-bar-fill{height:100%;border-radius:3px}
-
-  /* TASKS */
+  .prog-bar-fill{height:100%;border-radius:3px;max-width:100%}
   .task-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
   .filter-btn{font-size:12px;padding:5px 14px;border-radius:20px;border:1px solid #E2E8F0;background:#fff;color:#64748B;cursor:pointer;transition:all .15s;font-weight:500}
   .filter-btn:hover{border-color:#1B2A4A;color:#1B2A4A}
@@ -100,36 +76,23 @@
   .task-body{flex:1;min-width:0}
   .task-title{font-size:13px;color:#1E293B;line-height:1.4}
   .task-meta{font-size:11px;color:#94A3B8;margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-
-  /* FIN BARS */
   .fin-bar-row{margin-bottom:14px}
   .fin-bar-head{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px}
   .fin-bar-name{font-weight:600;color:#1E293B}
   .fin-bar-vals{color:#94A3B8}
   .fin-bar-track{height:12px;background:#F1F5F9;border-radius:6px;overflow:hidden}
-  .fin-bar-fill{height:100%;border-radius:6px;transition:width .6s}
+  .fin-bar-fill{height:100%;border-radius:6px;max-width:100%;transition:width .6s}
   .fin-bar-sub{font-size:10px;color:#94A3B8;margin-top:3px}
-
-  /* CENARIOS */
   .cen-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:6px}
   .cen-card{border-radius:10px;padding:14px;text-align:center}
   .cen-label{font-size:10px;font-weight:700;margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
   .cen-val{font-size:18px;font-weight:700}
   .cen-sub{font-size:10px;margin-top:3px}
-
-  /* KPI TABLE */
-  .kpi-status{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 8px;border-radius:5px;font-weight:600}
-
-  /* TWO COL */
   .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:16px}
-
-  /* LOADING */
   #loading{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;gap:16px}
   #loading .spinner{width:36px;height:36px;border-width:4px}
   #loading p{font-size:14px;color:#64748B}
-  #error{display:none;background:#FEE2E2;border:1px solid #FECACA;border-radius:12px;padding:20px;margin:20px 0;color:#991B1B;font-size:13px;line-height:1.6}
-
-  /* RESPONSIVE */
+  #error-box{display:none;background:#FEE2E2;border:1px solid #FECACA;border-radius:12px;padding:20px;margin:20px 0;color:#991B1B;font-size:13px;line-height:1.6}
   @media(max-width:600px){
     .bar-name{width:90px;font-size:11px}
     .kpi-val{font-size:20px}
@@ -161,15 +124,14 @@
 
 <div class="main">
   <div id="loading"><div class="spinner"></div><p>Buscando dados do Google Sheets...</p></div>
-  <div id="error"></div>
+  <div id="error-box"></div>
   <div id="content" style="display:none">
 
-    <!-- VISÃO GERAL -->
     <div id="overview" class="section visible">
       <div class="kpi-grid" id="kpi-overview"></div>
       <div class="two-col">
         <div class="panel">
-          <div class="panel-title">Ocupação por unidade</div>
+          <div class="panel-title">Ocupação por unidade — linha vermelha = meta 80%</div>
           <div id="bars-overview"></div>
         </div>
         <div class="panel">
@@ -180,7 +142,7 @@
       <div class="panel">
         <div class="panel-title">Progresso rumo à meta</div>
         <div style="display:flex;justify-content:space-between;font-size:12px;color:#64748B;margin-bottom:6px">
-          <span id="prog-left"></span><span id="prog-right">Meta Dez/26: 266 alunos (80%)</span>
+          <span id="prog-left"></span><span>Meta Dez/26: 266 alunos (80%)</span>
         </div>
         <div class="prog-wrap"><div class="prog-fill" id="prog-fill"></div></div>
         <div style="display:flex;justify-content:space-between;font-size:11px;color:#94A3B8;margin-top:6px">
@@ -189,7 +151,6 @@
       </div>
     </div>
 
-    <!-- OCUPAÇÃO -->
     <div id="ocupacao" class="section">
       <div class="kpi-grid" id="kpi-ocupacao"></div>
       <div class="panel">
@@ -200,7 +161,7 @@
         <div class="panel-title">Detalhamento por unidade</div>
         <div class="tbl-wrap">
           <table>
-            <thead><tr><th>Unidade</th><th>Alunos</th><th>Vagas</th><th>Ocup.</th><th>p/ Meta</th><th>Ticket</th><th>Rec. atual</th><th>Status</th></tr></thead>
+            <thead><tr><th>Unidade</th><th>Alunos</th><th>Vagas</th><th>Ocup.</th><th>p/ Meta</th><th>Ticket</th><th>Rec. atual/mês</th><th>Status</th></tr></thead>
             <tbody id="tbl-ocupacao"></tbody>
             <tfoot id="tfoot-ocupacao"></tfoot>
           </table>
@@ -208,7 +169,6 @@
       </div>
     </div>
 
-    <!-- FINANCEIRO -->
     <div id="financeiro" class="section">
       <div class="kpi-grid" id="kpi-financeiro"></div>
       <div class="panel">
@@ -231,7 +191,6 @@
       </div>
     </div>
 
-    <!-- PLANO DE AÇÃO -->
     <div id="plano" class="section">
       <div class="kpi-grid" id="kpi-plano"></div>
       <div class="panel">
@@ -241,7 +200,6 @@
       </div>
     </div>
 
-    <!-- KPIs -->
     <div id="kpis" class="section">
       <div class="panel">
         <div class="panel-title">Indicadores-chave de desempenho — 2026</div>
@@ -257,7 +215,7 @@
         <div style="display:flex;flex-direction:column;gap:8px">
           <div style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:#F8FAFC;border-radius:8px;border:1px solid #E2E8F0">
             <span class="tag tag-blue" style="flex-shrink:0">K01–K06</span>
-            <span style="font-size:12px;color:#475569">Calculados automaticamente — basta atualizar os alunos por turma na aba <strong>Turmas</strong> do Google Sheets. O dashboard reflete os novos valores imediatamente.</span>
+            <span style="font-size:12px;color:#475569">Calculados automaticamente — basta atualizar os alunos por turma na aba <strong>Turmas</strong> do Google Sheets. O dashboard reflete os novos valores ao recarregar a página.</span>
           </div>
           <div style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:#F8FAFC;border-radius:8px;border:1px solid #E2E8F0">
             <span class="tag tag-amber" style="flex-shrink:0">K07–K10</span>
@@ -271,244 +229,240 @@
       </div>
     </div>
 
-  </div><!-- /content -->
-</div><!-- /main -->
+  </div>
+</div>
 
 <script>
-// ─── CONFIGURAÇÃO ────────────────────────────────────────────────────────────
 const SHEET_ID  = '1pLHlTgJxSvCPsmoLMcvfh4RQ1oEav2_1XHFZdYWE1jg';
 const API_KEY   = 'AIzaSyDVFm1XxgLi9a5Csxtrn7OdvwJlH2xv57E';
-const META_VAGAS = 334;
 const META_ALUNOS = 266;
+const VALID_UNITS = ['AQUIDABÃ','CLUBE AERONÁUTICA','GUARATIBA','NIPA','START','STG','ÍCONE FREGUESIA','ÍCONE RECREIO','ÍCONE TAQUARA'];
 
-// ─── HELPERS ─────────────────────────────────────────────────────────────────
-const brl = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
-const pct = v => (v * 100).toFixed(1) + '%';
+const brl = v => 'R$\u00a0' + Math.round(v).toLocaleString('pt-BR');
 const num = v => Math.round(v).toLocaleString('pt-BR');
 
-function barColor(oc) {
-  if (oc >= 75) return '#16A34A';
-  if (oc >= 50) return '#D97706';
-  return '#DC2626';
-}
+function barColor(oc){return oc>=75?'#16A34A':oc>=50?'#D97706':'#DC2626'}
 
-function statusTag(s) {
-  if (!s) return '';
-  if (s.includes('Atingido') || s.includes('OK'))  return `<span class="tag tag-green">${s}</span>`;
-  if (s.includes('Atenção') || s.includes('Médio')) return `<span class="tag tag-amber">${s}</span>`;
-  if (s.includes('Crítico') || s.includes('URGENTE')) return `<span class="tag tag-red">${s}</span>`;
+function statusTag(s){
+  if(!s) return '';
+  if(s.includes('Atingido')||s.includes('OK')) return `<span class="tag tag-green">${s}</span>`;
+  if(s.includes('Atenção')||s.includes('Médio')) return `<span class="tag tag-amber">${s}</span>`;
+  if(s.includes('Crítico')||s.includes('URGENTE')) return `<span class="tag tag-red">${s}</span>`;
   return `<span class="tag tag-gray">${s}</span>`;
 }
 
-function kpiCard(label, val, sub, cls) {
+function kpiCard(label,val,sub,cls){
   return `<div class="kpi-card"><div class="kpi-label">${label}</div><div class="kpi-val ${cls}">${val}</div><div class="kpi-sub">${sub}</div></div>`;
 }
 
-function renderBar(name, ocPct, alunos, showAlunos) {
-  const color = barColor(ocPct);
-  const pctDisp = (Math.round(ocPct * 10) / 10).toFixed(1);
-  return `
-    <div class="bar-row">
-      <div class="bar-name" title="${name}">${name}</div>
-      <div class="bar-wrap">
-        <div class="bar-fill" style="width:${ocPct}%;background:${color}"></div>
-        <div class="bar-meta-line" style="left:80%"></div>
-        <div class="bar-meta-label" style="left:80%">80%</div>
-      </div>
-      <div class="bar-pct">${pctDisp}%</div>
-      ${showAlunos ? `<div class="bar-alunos">${alunos} alunos</div>` : ''}
-    </div>`;
+function renderBar(name,ocPct,alunos,showAlunos){
+  const oc = Math.min(ocPct, 100);
+  const dispPct = ocPct.toFixed(1);
+  return `<div class="bar-row">
+    <div class="bar-name" title="${name}">${name}</div>
+    <div class="bar-wrap">
+      <div class="bar-fill" style="width:${oc}%;background:${barColor(ocPct)}"></div>
+      <div class="bar-meta-line" style="left:80%"></div>
+      <div class="bar-meta-label" style="left:80%">80%</div>
+    </div>
+    <div class="bar-pct">${dispPct}%</div>
+    ${showAlunos?`<div class="bar-alunos">${alunos} alunos</div>`:''}
+  </div>`;
 }
 
-function showTab(id) {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+function showTab(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('visible'));
   document.getElementById(id).classList.add('visible');
-  document.querySelectorAll('.nav-btn').forEach((b, i) => {
-    b.classList.toggle('active', ['overview','ocupacao','financeiro','plano','kpis'][i] === id);
+  document.querySelectorAll('.nav-btn').forEach((b,i)=>{
+    b.classList.toggle('active',['overview','ocupacao','financeiro','plano','kpis'][i]===id);
   });
 }
 
-// ─── FETCH SHEET ──────────────────────────────────────────────────────────────
-async function fetchSheet(range) {
-  const url = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent(range)}?key=${API_KEY}`;
-  const r = await fetch(url);
-  if (!r.ok) throw new Error(`Sheets API error ${r.status}: ${await r.text()}`);
-  const d = await r.json();
-  return d.values || [];
+async function fetchSheet(range){
+  const url=`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent(range)}?key=${API_KEY}`;
+  const r=await fetch(url);
+  if(!r.ok) throw new Error(`Sheets API ${r.status}: ${await r.text()}`);
+  return (await r.json()).values||[];
 }
 
-function parseNum(v) {
-  if (!v) return 0;
-  const s = String(v).replace(/[R$\s.%]/g, '').replace(',', '.');
-  return parseFloat(s) || 0;
+function parseNum(v){
+  if(v===null||v===undefined||v==='') return 0;
+  return parseFloat(String(v).replace(/[R$\s.%]/g,'').replace(',','.').trim())||0;
 }
 
-// ─── MAIN LOAD ────────────────────────────────────────────────────────────────
-async function loadDashboard() {
-  try {
-    // Fetch all needed ranges in parallel
-    const [dashRows, turmasRows, ocupRows, finRows, tarefasRows, kpiRows] = await Promise.all([
-      fetchSheet("'📊 Dashboard'!A4:N21"),
-      fetchSheet("'📋 Turmas'!A7:J24"),
-      fetchSheet("'Ocupação'!A8:M21"),
-      fetchSheet("'Financeiro'!A5:L14"),
-      fetchSheet("'Plano de Ação'!A7:M50"),
-      fetchSheet("'Indicadores KPI'!A5:J19"),
+function isValidUnit(name){
+  if(!name) return false;
+  const n = name.toUpperCase().trim();
+  return VALID_UNITS.some(u=>n.includes(u.split(' ')[0]));
+}
+
+async function loadDashboard(){
+  try{
+    // Fetch in parallel — using tighter ranges to avoid picking up extra rows
+    const [dashRows, ocupRows, finRows, tarefasRows, kpiRows] = await Promise.all([
+      fetchSheet("'📊 Dashboard'!A3:N8"),      // KPI summary cards rows 3-8
+      fetchSheet("'Ocupação'!A8:M16"),         // ONLY the 9 unit data rows (not TOTAL, not metas)
+      fetchSheet("'Financeiro'!A5:L13"),       // ONLY the 9 unit rows
+      fetchSheet("'Plano de Ação'!A7:M52"),    // All tasks
+      fetchSheet("'Indicadores KPI'!A5:J19"),  // KPIs
     ]);
 
-    // ── Parse unidades from Ocupação sheet ──
-    const units = [];
-    for (const row of ocupRows) {
-      if (!row[0] || row[0].includes('TOTAL') || row[0].includes('MÉDIA')) continue;
+    // ── Pull summary KPIs directly from Dashboard sheet (row 4 = values)
+    // dashRows[0] = row 3 (labels), dashRows[1] = row 4 (values), etc.
+    let totalAlunos=0, ocGeral=0, recAtual=0, recPot=0, recPerd=0, vagasOciosas=0, totalVagas=0;
+
+    // Parse units from Ocupação — strict validation
+    const units=[];
+    for(const row of ocupRows){
+      const nome=(row[0]||'').trim();
+      if(!nome || nome.toUpperCase().includes('TOTAL') || nome.toUpperCase().includes('MÉDIA')) continue;
+      if(!isValidUnit(nome)) continue;
+      const alunos = parseInt(row[2])||0;
+      const vagas  = parseInt(row[3])||0;
+      const ocRaw  = parseNum(row[4]);
+      // ocRaw could be 0.765 (decimal) or 76.5 (percent) — normalize to percent
+      const ocPct  = ocRaw > 1 ? ocRaw : ocRaw * 100;
+      const ticket = parseNum(row[7]);
+      const rAt    = parseNum(row[8]);
+      const rPot   = parseNum(row[9]);
+      const rPerd  = parseNum(row[10]);
+      const pMeta  = parseInt(row[6])||0;
       units.push({
-        nome:   row[0],
-        turmas: parseInt(row[1]) || 0,
-        alunos: parseInt(row[2]) || 0,
-        vagas:  parseInt(row[3]) || 0,
-        ocPct:  parseNum(row[4]) * 100,
-        meta:   parseNum(row[5]) * 100,
-        pMeta:  parseInt(row[6]) || 0,
-        ticket: parseNum(row[7]),
-        recAt:  parseNum(row[8]),
-        recPot: parseNum(row[9]),
-        recPerd:parseNum(row[10]),
-        status: row[12] || '',
+        nome, turmas:parseInt(row[1])||0, alunos, vagas,
+        ocPct, pMeta, ticket, recAt:rAt, recPot:rPot, recPerd:rPerd,
+        status: row[12]||''
       });
     }
 
-    // ── Totals from Dashboard ──
-    let totalAlunos = 0, totalVagas = 0, recAtual = 0, recPot = 0, recPerd = 0, vagasOciosas = 0;
-    for (const u of units) {
+    // Aggregate from unit rows only
+    for(const u of units){
       totalAlunos  += u.alunos;
       totalVagas   += u.vagas;
       recAtual     += u.recAt;
       recPot       += u.recPot;
       recPerd      += u.recPerd;
-      vagasOciosas += u.vagas - u.alunos;
+      vagasOciosas += Math.max(0, u.vagas - u.alunos);
     }
-    const ocGeral = totalVagas > 0 ? (totalAlunos / totalVagas) * 100 : 0;
+    ocGeral = totalVagas>0 ? (totalAlunos/totalVagas)*100 : 0;
 
-    // ── Parse tarefas ──
-    const tasks = [];
-    const catCounts = {};
-    for (const row of tarefasRows) {
-      if (!row[2]) continue;
-      const cat = row[2] || 'Outros';
-      catCounts[cat] = (catCounts[cat] || 0) + 1;
+    // ── Parse Financeiro (same unit validation)
+    const finUnits=[];
+    for(const row of finRows){
+      const nome=(row[0]||'').trim();
+      if(!nome||!isValidUnit(nome)) continue;
+      finUnits.push({
+        nome, recAt:parseNum(row[6]), recPot:parseNum(row[7]),
+        recPerd:parseNum(row[9]), status:row[11]||''
+      });
+    }
+
+    // ── Parse Tarefas
+    const tasks=[], catCounts={};
+    for(const row of tarefasRows){
+      const cat=(row[2]||'').trim();
+      if(!cat||cat.length<2) continue;
+      const acao=(row[3]||'').trim();
+      if(!acao||acao.length<5) continue;
+      catCounts[cat]=(catCounts[cat]||0)+1;
       tasks.push({
-        mes:   row[0] || '',
-        per:   row[1] || '',
-        cat,
-        acao:  row[3] || '',
-        resp:  row[4] || '',
-        prazo: row[5] || '',
-        prior: row[6] || '',
-        status:row[7] || '⬜ Não Iniciado',
+        mes:row[0]||'', cat, acao,
+        resp:row[4]||'', prazo:row[5]||'',
+        prior:row[6]||'', status:row[7]||'⬜ Não Iniciado'
       });
     }
-    const concluidas   = tasks.filter(t => t.status.includes('Concluído')).length;
-    const emAndamento  = tasks.filter(t => t.status.includes('Andamento')).length;
-    const altaPrior    = tasks.filter(t => t.prior.includes('Alta')).length;
+    const concluidas  = tasks.filter(t=>t.status.includes('Concluído')).length;
+    const emAndamento = tasks.filter(t=>t.status.includes('Andamento')).length;
+    const altaPrior   = tasks.filter(t=>t.prior.includes('Alta')).length;
 
-    // ── Parse KPIs ──
-    const kpis = [];
-    for (const row of kpiRows) {
-      if (!row[0]) continue;
-      kpis.push({
-        id:    row[0], nome: row[1], cat: row[2],
-        meta:  row[4], atual: row[5], status: row[6],
-        freq:  row[7], resp: row[8], acao: row[9],
-      });
+    // ── Parse KPIs
+    const kpis=[];
+    for(const row of kpiRows){
+      if(!row[0]||!row[1]) continue;
+      kpis.push({id:row[0],nome:row[1],cat:row[2],meta:row[4],atual:row[5],status:row[6],freq:row[7],resp:row[8]});
     }
 
-    // ─── RENDER ────────────────────────────────────────────────────────────────
+    // ─── RENDER ──────────────────────────────────────────────────────────────
 
     // OVERVIEW KPIs
-    document.getElementById('kpi-overview').innerHTML =
-      kpiCard('Alunos ativos',      num(totalAlunos),         `de ${num(totalVagas)} vagas totais`,       'c-blue') +
-      kpiCard('Ocupação atual',     ocGeral.toFixed(1) + '%', 'meta: 80% em Dez/26',                      'c-red') +
-      kpiCard('Receita atual/mês',  brl(recAtual),            `potencial: ${brl(recPot)}`,                 'c-green') +
-      kpiCard('Receita perdida/mês',brl(recPerd),             `${num(vagasOciosas)} vagas ociosas`,        'c-red');
+    document.getElementById('kpi-overview').innerHTML=
+      kpiCard('Alunos ativos',      num(totalAlunos),         `de ${num(totalVagas)} vagas totais`,   'c-blue')+
+      kpiCard('Ocupação atual',     ocGeral.toFixed(1)+'%',   'meta: 80% em Dez/26',                  'c-red')+
+      kpiCard('Receita atual/mês',  brl(recAtual),            `potencial: ${brl(recPot)}`,             'c-green')+
+      kpiCard('Receita perdida/mês',brl(recPerd),             `${num(vagasOciosas)} vagas ociosas`,    'c-red');
 
-    // OVERVIEW BARS
-    const sortedByOc = [...units].sort((a,b) => b.ocPct - a.ocPct);
-    document.getElementById('bars-overview').innerHTML = sortedByOc.map(u => renderBar(u.nome, u.ocPct, u.alunos, false)).join('');
+    // BARS
+    const sortedOc=[...units].sort((a,b)=>b.ocPct-a.ocPct);
+    document.getElementById('bars-overview').innerHTML=sortedOc.map(u=>renderBar(u.nome,u.ocPct,u.alunos,false)).join('');
+    document.getElementById('bars-full').innerHTML=sortedOc.map(u=>renderBar(u.nome,u.ocPct,u.alunos,true)).join('');
 
-    // ALERTS
-    const urgentes = [...units].filter(u => u.ocPct < 50).sort((a,b) => a.ocPct - b.ocPct);
-    const alertAcoes = {
-      'ÍCONE RECREIO':   'Captação urgente — risco de inviabilidade da unidade',
-      'STG':             'Campanha local + parceiros regionais imediatos',
-      'ÍCONE TAQUARA':   'Blitz na região + acionar parceiros locais',
-      'NIPA':            'Aumentar experimentais e divulgação interna',
-      'START':           'Alto ticket R$350 — prioridade máxima nas campanhas',
-      'GUARATIBA':       'Ações de captação local + avaliar expansão de turmas',
-      'ÍCONE FREGUESIA': 'Manter estratégia atual + reforçar indicações',
+    // ALERTS — units below 75% sorted by worst first
+    const alertAcoes={
+      'ÍCONE RECREIO':'Captação urgente — risco de inviabilidade da unidade',
+      'STG':'Campanha local + parceiros regionais imediatos',
+      'ÍCONE TAQUARA':'Blitz na região + acionar parceiros locais',
+      'NIPA':'Aumentar experimentais e divulgação no condomínio',
+      'START':'Alto ticket R$350 — prioridade máxima nas campanhas',
+      'GUARATIBA':'Ações de captação + avaliar expansão de turmas',
+      'ÍCONE FREGUESIA':'Manter estratégia atual + reforçar indicações',
+      'CLUBE AERONÁUTICA':'Captar 5 alunos — está próximo da meta',
+      'AQUIDABÃ':'Quase na meta — faltam apenas 2 alunos',
     };
-    document.getElementById('alerts').innerHTML = urgentes.slice(0,5).map(u => {
-      const cls = u.ocPct < 30 ? 'red' : u.ocPct < 60 ? 'amber' : 'green';
-      const icon = u.ocPct < 30 ? '🔴' : u.ocPct < 60 ? '🟡' : '🟢';
-      const urg  = u.ocPct < 30 ? 'Alta' : 'Média';
+    const alertUnits=[...units].filter(u=>u.ocPct<80).sort((a,b)=>a.ocPct-b.ocPct);
+    document.getElementById('alerts').innerHTML=alertUnits.slice(0,6).map(u=>{
+      const cls=u.ocPct<30?'red':u.ocPct<60?'amber':'green';
+      const icon=u.ocPct<30?'🔴':u.ocPct<60?'🟡':'🟢';
+      const urg=u.ocPct<30?'Alta':u.ocPct<60?'Média':'Baixa';
       return `<div class="alert-row ${cls}">
         <div class="alert-icon">${icon}</div>
         <div class="alert-body">
           <div class="alert-unit">${u.nome} — ${u.ocPct.toFixed(1)}%</div>
-          <div class="alert-acao">${alertAcoes[u.nome] || 'Intensificar captação'}</div>
+          <div class="alert-acao">${alertAcoes[u.nome]||'Intensificar captação'}</div>
           <div class="alert-tags">
-            <span class="tag ${urg==='Alta'?'tag-red':'tag-amber'}">Urgência: ${urg}</span>
+            <span class="tag ${urg==='Alta'?'tag-red':urg==='Média'?'tag-amber':'tag-green'}">Urgência: ${urg}</span>
             <span class="tag tag-gray">${brl(u.recPerd)}/mês perdido</span>
           </div>
         </div>
       </div>`;
     }).join('');
 
-    // PROGRESS BAR
-    const progPct = Math.min(100, (totalAlunos / META_ALUNOS) * 100);
-    document.getElementById('prog-fill').style.width = progPct.toFixed(1) + '%';
-    document.getElementById('prog-left').textContent  = `Hoje: ${num(totalAlunos)} alunos (${ocGeral.toFixed(1)}%)`;
-    document.getElementById('prog-faltam').innerHTML  = `Faltam <strong>${num(META_ALUNOS - totalAlunos)}</strong> alunos para a meta`;
+    // PROGRESS
+    const progPct=Math.min(100,(totalAlunos/META_ALUNOS)*100);
+    document.getElementById('prog-fill').style.width=progPct.toFixed(1)+'%';
+    document.getElementById('prog-left').textContent=`Hoje: ${num(totalAlunos)} alunos (${ocGeral.toFixed(1)}%)`;
+    document.getElementById('prog-faltam').innerHTML=`Faltam <strong>${num(META_ALUNOS-totalAlunos)}</strong> alunos para a meta`;
 
     // OCUPAÇÃO KPIs
-    const pMeta = units.reduce((s,u)=>s+u.pMeta,0);
-    document.getElementById('kpi-ocupacao').innerHTML =
-      kpiCard('Total de alunos',   num(totalAlunos), `de ${num(totalVagas)} vagas`,        'c-blue') +
-      kpiCard('Total de vagas',    num(totalVagas),  `${units.reduce((s,u)=>s+u.turmas,0)} turmas ativas`, 'c-navy') +
-      kpiCard('Ocupação geral',    ocGeral.toFixed(1)+'%', 'meta: 80%',                   'c-red') +
-      kpiCard('Alunos p/ meta 80%',num(pMeta),       'necessários agora',                  'c-amber');
-
-    // OCUPAÇÃO BARS (full with alunos count)
-    document.getElementById('bars-full').innerHTML = sortedByOc.map(u => renderBar(u.nome, u.ocPct, u.alunos, true)).join('');
+    const pMetaTot=units.reduce((s,u)=>s+u.pMeta,0);
+    document.getElementById('kpi-ocupacao').innerHTML=
+      kpiCard('Total de alunos',   num(totalAlunos),`de ${num(totalVagas)} vagas`,'c-blue')+
+      kpiCard('Total de vagas',    num(totalVagas), `${units.reduce((s,u)=>s+u.turmas,0)} turmas ativas`,'c-navy')+
+      kpiCard('Ocupação geral',    ocGeral.toFixed(1)+'%','meta: 80%','c-red')+
+      kpiCard('Alunos p/ meta 80%',num(pMetaTot),'necessários agora','c-amber');
 
     // OCUPAÇÃO TABLE
-    document.getElementById('tbl-ocupacao').innerHTML = sortedByOc.map(u => `
+    document.getElementById('tbl-ocupacao').innerHTML=sortedOc.map(u=>`
       <tr>
-        <td>${u.nome}</td>
-        <td>${u.alunos}</td>
-        <td>${u.vagas}</td>
+        <td>${u.nome}</td><td>${u.alunos}</td><td>${u.vagas}</td>
         <td><strong style="color:${barColor(u.ocPct)}">${u.ocPct.toFixed(1)}%</strong></td>
-        <td>${u.pMeta}</td>
-        <td>${brl(u.ticket)}</td>
-        <td>${brl(u.recAt)}</td>
-        <td>${statusTag(u.status)}</td>
+        <td>${u.pMeta}</td><td>${brl(u.ticket)}</td>
+        <td>${brl(u.recAt)}</td><td>${statusTag(u.status)}</td>
       </tr>`).join('');
-    document.getElementById('tfoot-ocupacao').innerHTML = `
-      <tr>
-        <td>Total</td><td>${num(totalAlunos)}</td><td>${num(totalVagas)}</td>
-        <td>${ocGeral.toFixed(1)}%</td><td>${num(pMeta)}</td><td>—</td>
-        <td>${brl(recAtual)}</td><td></td>
-      </tr>`;
+    document.getElementById('tfoot-ocupacao').innerHTML=`<tr>
+      <td>Total</td><td>${num(totalAlunos)}</td><td>${num(totalVagas)}</td>
+      <td>${ocGeral.toFixed(1)}%</td><td>${num(pMetaTot)}</td>
+      <td>—</td><td>${brl(recAtual)}</td><td></td></tr>`;
 
     // FINANCEIRO KPIs
-    document.getElementById('kpi-financeiro').innerHTML =
-      kpiCard('Receita atual/mês',    brl(recAtual), 'soma das turmas ativas',       'c-green') +
-      kpiCard('Receita potencial',     brl(recPot),  'se 100% ocupado',              'c-navy') +
-      kpiCard('Receita perdida/mês',   brl(recPerd), 'oportunidade não capturada',   'c-red') +
-      kpiCard('% do potencial realiz.', (recAtual/recPot*100).toFixed(1)+'%', 'meta: 80%', 'c-amber');
+    document.getElementById('kpi-financeiro').innerHTML=
+      kpiCard('Receita atual/mês',   brl(recAtual),'soma das turmas ativas','c-green')+
+      kpiCard('Receita potencial',    brl(recPot),'se 100% ocupado','c-navy')+
+      kpiCard('Receita perdida/mês',  brl(recPerd),'oportunidade não capturada','c-red')+
+      kpiCard('% do potencial',       recPot>0?(recAtual/recPot*100).toFixed(1)+'%':'—','meta: 80%','c-amber');
 
     // FIN BARS
-    const sortedByPot = [...units].sort((a,b) => b.recPot - a.recPot);
-    document.getElementById('fin-bars').innerHTML = sortedByPot.map(u => {
-      const pPct = Math.round(u.recAt / u.recPot * 100);
+    const sortedPot=(finUnits.length>0?finUnits:[...units]).sort((a,b)=>b.recPot-a.recPot);
+    document.getElementById('fin-bars').innerHTML=sortedPot.map(u=>{
+      const pPct=u.recPot>0?Math.min(100,Math.round(u.recAt/u.recPot*100)):0;
       return `<div class="fin-bar-row">
         <div class="fin-bar-head">
           <span class="fin-bar-name">${u.nome}</span>
@@ -520,16 +474,15 @@ async function loadDashboard() {
     }).join('');
 
     // CENÁRIOS
-    const avgTicket = recAtual / totalAlunos;
-    const cens = [
-      {l:'Atual',       oc:ocGeral/100,  bg:'#FEE2E2',tc:'#991B1B'},
-      {l:'Conserv. (55%)', oc:.55,       bg:'#FEF3C7',tc:'#92400E'},
-      {l:'Meta (80%)',  oc:.80,          bg:'#DCFCE7',tc:'#166534'},
-      {l:'Ideal (95%)', oc:.95,          bg:'#DBEAFE',tc:'#1E40AF'},
-    ];
-    document.getElementById('cenarios').innerHTML = cens.map(c => {
-      const al  = Math.round(totalVagas * c.oc);
-      const rec = Math.round(al * avgTicket);
+    const avgTicket=totalAlunos>0?recAtual/totalAlunos:200;
+    document.getElementById('cenarios').innerHTML=[
+      {l:'Atual',oc:ocGeral/100,bg:'#FEE2E2',tc:'#991B1B'},
+      {l:'Conserv. (55%)',oc:.55,bg:'#FEF3C7',tc:'#92400E'},
+      {l:'Meta (80%)',oc:.80,bg:'#DCFCE7',tc:'#166534'},
+      {l:'Ideal (95%)',oc:.95,bg:'#DBEAFE',tc:'#1E40AF'},
+    ].map(c=>{
+      const al=Math.round(totalVagas*c.oc);
+      const rec=Math.round(al*avgTicket);
       return `<div class="cen-card" style="background:${c.bg}">
         <div class="cen-label" style="color:${c.tc}">${c.l}</div>
         <div class="cen-val" style="color:${c.tc}">${brl(rec)}</div>
@@ -538,97 +491,95 @@ async function loadDashboard() {
     }).join('');
 
     // FIN TABLE
-    document.getElementById('tbl-financeiro').innerHTML = sortedByPot.map(u => `
+    const finData=finUnits.length>0?finUnits.sort((a,b)=>b.recPot-a.recPot):[...units].sort((a,b)=>b.recPot-a.recPot);
+    const ftRecAt=finData.reduce((s,u)=>s+u.recAt,0);
+    const ftRecPot=finData.reduce((s,u)=>s+u.recPot,0);
+    const ftRecPerd=finData.reduce((s,u)=>s+u.recPerd,0);
+    document.getElementById('tbl-financeiro').innerHTML=finData.map(u=>`
       <tr>
-        <td>${u.nome}</td>
-        <td>${brl(u.recAt)}</td>
-        <td>${brl(u.recPot)}</td>
+        <td>${u.nome}</td><td>${brl(u.recAt)}</td><td>${brl(u.recPot)}</td>
         <td style="color:#DC2626;font-weight:600">${brl(u.recPerd)}</td>
-        <td>${(u.recAt/u.recPot*100).toFixed(0)}%</td>
+        <td>${u.recPot>0?(u.recAt/u.recPot*100).toFixed(0):'0'}%</td>
         <td>${statusTag(u.status)}</td>
       </tr>`).join('');
-    document.getElementById('tfoot-financeiro').innerHTML = `
-      <tr><td>Total</td><td>${brl(recAtual)}</td><td>${brl(recPot)}</td>
-      <td style="color:#DC2626">${brl(recPerd)}</td>
-      <td>${(recAtual/recPot*100).toFixed(0)}%</td><td></td></tr>`;
+    document.getElementById('tfoot-financeiro').innerHTML=`<tr>
+      <td>Total</td><td>${brl(ftRecAt)}</td><td>${brl(ftRecPot)}</td>
+      <td style="color:#DC2626">${brl(ftRecPerd)}</td>
+      <td>${ftRecPot>0?(ftRecAt/ftRecPot*100).toFixed(0):0}%</td><td></td></tr>`;
 
     // PLANO KPIs
-    document.getElementById('kpi-plano').innerHTML =
-      kpiCard('Total de tarefas',   tasks.length, 'Jun → Dez/26',          'c-navy') +
-      kpiCard('Concluídas',         concluidas,   `${(concluidas/tasks.length*100).toFixed(0)}% do plano`, 'c-green') +
-      kpiCard('Em andamento',       emAndamento,  'atualizar na planilha',  'c-amber') +
-      kpiCard('Alta prioridade',    altaPrior,    `de ${tasks.length} tarefas`, 'c-red');
+    document.getElementById('kpi-plano').innerHTML=
+      kpiCard('Total de tarefas',tasks.length,'Jun → Dez/26','c-navy')+
+      kpiCard('Concluídas',concluidas,`${tasks.length>0?(concluidas/tasks.length*100).toFixed(0):0}% do plano`,'c-green')+
+      kpiCard('Em andamento',emAndamento,'atualizar na planilha','c-amber')+
+      kpiCard('Alta prioridade',altaPrior,`de ${tasks.length} tarefas`,'c-red');
 
     // TASK FILTERS
-    const cats = ['Todos', ...Object.keys(catCounts)];
-    document.getElementById('task-filter').innerHTML = cats.map(c =>
+    const cats=['Todos',...Object.keys(catCounts)];
+    document.getElementById('task-filter').innerHTML=cats.map(c=>
       `<button class="filter-btn${c==='Todos'?' active':''}" onclick="filterTasks('${c}',this)">${c}${c!=='Todos'?' ('+catCounts[c]+')':' ('+tasks.length+')'}</button>`
     ).join('');
 
-    const catTagClass = {
+    const catTagClass={
       'Captação':'tag-blue','Comunicação':'tag-purple','Eventos':'tag-red',
       'Análise':'tag-green','Relacionamento':'tag-amber','Operacional':'tag-gray'
     };
-    window._tasks = tasks;
-    window._catTagClass = catTagClass;
+    window._tasks=tasks;
+    window._catTagClass=catTagClass;
     renderTaskList('Todos');
 
     // KPIs TABLE
-    document.getElementById('tbl-kpis').innerHTML = kpis.map(k => {
-      const metaN  = parseNum(k.meta);
-      const atualN = parseNum(k.atual || '0');
-      const progPc = metaN > 0 ? Math.min(100, (atualN/metaN)*100) : 0;
-      const stCls  = k.status&&k.status.includes('Meta')?'tag-green':k.status&&k.status.includes('Abaixo')?'tag-red':'tag-gray';
+    document.getElementById('tbl-kpis').innerHTML=kpis.map(k=>{
+      const metaN=parseNum(k.meta);
+      const atualN=parseNum(k.atual||'0');
+      const pp=metaN>0?Math.min(100,(atualN/metaN)*100):0;
+      const stCls=k.status&&k.status.includes('Meta')?'tag-green':k.status&&(k.status.includes('Abaixo')||k.status.includes('Crítico'))?'tag-red':'tag-gray';
+      const catCls=catTagClass[k.cat]||'tag-gray';
       return `<tr>
         <td><span class="tag tag-gray">${k.id}</span></td>
         <td>${k.nome||''}</td>
-        <td><span class="tag ${catTagClass[k.cat]||'tag-gray'}">${k.cat||''}</span></td>
+        <td><span class="tag ${catCls}">${k.cat||''}</span></td>
         <td>${k.meta||'—'}</td>
         <td><strong>${k.atual||'—'}</strong></td>
-        <td><div class="prog-bar-wrap"><div class="prog-bar-fill" style="width:${progPc.toFixed(0)}%;background:${progPc>=80?'#16A34A':progPc>=50?'#D97706':'#DC2626'}"></div></div></td>
+        <td><div class="prog-bar-wrap"><div class="prog-bar-fill" style="width:${pp.toFixed(0)}%;background:${pp>=80?'#16A34A':pp>=50?'#D97706':'#DC2626'}"></div></div></td>
         <td><span class="tag ${stCls}">${k.status||'—'}</span></td>
         <td>${k.resp||'—'}</td>
       </tr>`;
     }).join('');
 
-    // Show dashboard
-    document.getElementById('loading').style.display = 'none';
-    document.getElementById('content').style.display = 'block';
-    document.getElementById('spinner').style.display = 'none';
-    const now = new Date();
-    document.getElementById('update-label').textContent =
+    // Show
+    document.getElementById('loading').style.display='none';
+    document.getElementById('content').style.display='block';
+    document.getElementById('spinner').style.display='none';
+    const now=new Date();
+    document.getElementById('update-label').textContent=
       `Atualizado: ${now.toLocaleDateString('pt-BR')} às ${now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`;
 
-  } catch(err) {
-    document.getElementById('loading').style.display = 'none';
-    document.getElementById('spinner').style.display = 'none';
-    document.getElementById('update-label').textContent = 'Erro ao carregar';
-    const errEl = document.getElementById('error');
-    errEl.style.display = 'block';
-    errEl.innerHTML = `<strong>Erro ao carregar os dados do Google Sheets.</strong><br><br>
-      Detalhes: ${err.message}<br><br>
-      Verifique se:<br>
-      1. A planilha está configurada como pública (qualquer pessoa com o link pode visualizar)<br>
-      2. A Google Sheets API está ativada no projeto<br>
-      3. A API Key está correta e sem restrições de domínio<br><br>
-      <em>Dica: Abra o Console do navegador (F12) para ver o erro completo.</em>`;
+  } catch(err){
+    document.getElementById('loading').style.display='none';
+    document.getElementById('spinner').style.display='none';
+    document.getElementById('update-label').textContent='Erro ao carregar';
+    const el=document.getElementById('error-box');
+    el.style.display='block';
+    el.innerHTML=`<strong>Erro ao carregar os dados.</strong><br><br>Detalhes: ${err.message}<br><br>
+      Verifique: (1) planilha pública com permissão Leitor, (2) Google Sheets API ativada, (3) API Key sem restrições de domínio.<br>
+      <em>Abra o Console do navegador (F12) para ver o erro completo.</em>`;
   }
 }
 
-// ─── FILTER TASKS ─────────────────────────────────────────────────────────────
-function filterTasks(cat, btn) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
+function filterTasks(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
   renderTaskList(cat);
 }
 
-function renderTaskList(cat) {
-  const tasks = window._tasks || [];
-  const cc    = window._catTagClass || {};
-  const filtered = cat === 'Todos' ? tasks : tasks.filter(t => t.cat === cat);
-  const priorCls = p => p&&p.includes('Alta')?'tag-red':p&&p.includes('Média')?'tag-amber':'tag-green';
-  const stCls = s => s&&s.includes('Concluído')?'tag-green':s&&s.includes('Andamento')?'tag-amber':'tag-gray';
-  document.getElementById('task-list').innerHTML = filtered.map(t => `
+function renderTaskList(cat){
+  const tasks=window._tasks||[];
+  const cc=window._catTagClass||{};
+  const filtered=cat==='Todos'?tasks:tasks.filter(t=>t.cat===cat);
+  const priorCls=p=>p&&p.includes('Alta')?'tag-red':p&&p.includes('Média')?'tag-amber':'tag-green';
+  const stCls=s=>s&&s.includes('Concluído')?'tag-green':s&&s.includes('Andamento')?'tag-amber':'tag-gray';
+  document.getElementById('task-list').innerHTML=filtered.map(t=>`
     <div class="task-row">
       <div class="task-check" style="${t.status&&t.status.includes('Concluído')?'background:#16A34A;border-color:#16A34A':''}"></div>
       <div class="task-body">
@@ -636,8 +587,8 @@ function renderTaskList(cat) {
         <div class="task-meta">
           <span class="tag ${cc[t.cat]||'tag-gray'}">${t.cat}</span>
           <span class="tag tag-gray">${t.mes}</span>
-          <span style="color:#94A3B8">prazo: ${t.prazo}</span>
-          <span style="color:#94A3B8">${t.resp}</span>
+          <span>prazo: ${t.prazo}</span>
+          <span>${t.resp}</span>
           <span class="tag ${priorCls(t.prior)}">${t.prior}</span>
           <span class="tag ${stCls(t.status)}">${t.status}</span>
         </div>
@@ -645,7 +596,6 @@ function renderTaskList(cat) {
     </div>`).join('');
 }
 
-// ─── INIT ─────────────────────────────────────────────────────────────────────
 loadDashboard();
 </script>
 </body>
